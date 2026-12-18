@@ -122,6 +122,218 @@ export let Db_Jugadores= new Map([
 
     [20, { Nombre: "Paula Fernández", Equipo: "Furia Roja", Goles: 2, Destacado: "Promedio" }],
 
-]);
+]); 
 
+export function GeneradorManualPartidos(){   
+
+    let CantRegen 
+
+    while(true){ 
+        CantRegen= Number(prompts("Numeros de partidos a crear ")) 
+
+        if(CantRegen<=0 || !Number.isInteger(CantRegen)){
+            console.log("numero ingresado invalido") 
+            continue
+        } 
+
+        break
+    } 
+
+    for(let Focus=0; Focus< CantRegen; Focus++){  
+
+        let identifierPartido= DB_partidos.size() + 1
+
+        let contador1=0 
+        for(let Equip of Db_equipos){ 
+            contador1+=1
+
+            console.log(`Op ${contador1} - ${Equip}`)
+            
+        } 
+
+        let opEquipovisit 
+
+        while(true){ 
+            opEquipovisit= Number(prompts("ingrese opcion de equipo visitante")) 
+
+            if(opEquipovisit<=0 || opEquipovisit>4 || !Number.isInteger(opEquipovisit)){ 
+                console.log("opcion ingresada no existe") 
+                continue
+            } 
+
+            break
+        } 
+
+        let EquipoSelecVIsit
+        if(opEquipovisit == 1){ 
+            EquipoSelecVIsit= Db_equipos[0]
+        } 
+        else if(opEquipovisit == 2){ 
+            EquipoSelecVIsit= Db_equipos[1]
+        } 
+        else if(opEquipovisit == 3){ 
+            EquipoSelecVIsit= Db_equipos[2]
+        } 
+        else if(opEquipovisit == 4){ 
+            EquipoSelecVIsit= Db_equipos[3]
+        }   
+
+        let EquipoSfilter= Db_equipos.filter( Db_equipos => Db_equipos !== EquipoSelecVIsit)
+
+        let Cordlord=0
+        for (let [Res, Equpi] of Object.entries(EquipoSfilter)){ 
+            
+            Cordlord+=1
+            console.log(`Op ${Cordlord} - ${Equpi}`)
+         
+        }  
+
+        let EquipoLocal 
+        while(true){ 
+            EquipoLocal= Number(prompts("ingrese opcion de equipo local")) 
+
+            if(EquipoLocal<=0 || EquipoLocal>EquipoSfilter.length || !Number.isInteger(EquipoLocal)){ 
+                console.log("opcion ingresada no existe") 
+                continue
+            } 
+
+            break
+        } 
+
+        let EquipoSelectLocal  
+
+        if(EquipoLocal == 1){ 
+            EquipoSelectLocal= EquipoSfilter[0]
+        } 
+
+        else if(EquipoLocal == 2){ 
+            EquipoSelectLocal= EquipoSfilter[1]
+        }
+
+        else if(EquipoLocal == 3){ 
+            EquipoSelectLocal= EquipoSfilter[2]
+        }
+
+        let GolVisit  
+        while(true){ 
+
+            GolVisit= Number(prompts("ingrese numero d egoles del visitante ")) 
+
+            if(GolVisit<0 || GolVisit>10 || !Number.isInteger(GolVisit)){ 
+
+                console.log("cantidad invalida de goles maximo de 10 sin negativos") 
+                continue
+            } 
+            break
+        } 
+
+        let GolLocal 
+        while(true){ 
+
+            GolLocal= Number(prompts("ingrese numero de goles del local ")) 
+
+            if(GolLocal<0 || GolLocal>10 || !Number.isInteger(GolLocal)){ 
+
+                console.log("cantidad invalida de goles maximo de 10 sin negativos") 
+                continue
+            } 
+            break
+        }   
+
+        DB_partidos.set(identifierPartido,{ 
+
+            idLocal: EquipoSelectLocal, 
+            idVisitante: EquipoSelecVIsit, 
+            golesLocal: GolLocal, 
+            golesVisitante: GolVisit
+        })
+
+    }
+}
+ 
+
+export function GenererPartidoSatutomatico(){ 
+
+    console.log(` 
+    
+        Cuantos partidos quiere generar
+
+        1- 50 partidos
+
+        2- 100 partidos 
+
+        3- 1000 partidos
+
+        4- 10000 partidos
+    `) 
+
+    let opgenerador 
+
+    while(true){ 
+        opgenerador= Number(prompts("ingrreese numero de opcion deseado ")) 
+
+        if(opgenerador<=0 || opgenerador>4 || !Number.isInteger(opgenerador)){ 
+            console.log("numero de opcion invalido") 
+            continue
+        } 
+        break
+    }
+
+    let tradRengen 
+
+    if(opgenerador == 1){ 
+        tradRengen= 50
+    }
+    else if(opgenerador == 2){ 
+        tradRengen=100
+    } 
+
+    else if(opgenerador == 3){ 
+        tradRengen= 1000
+    }
+
+    else if(opgenerador == 4){ 
+        tradRengen= 10000
+    } 
+
+    for(let razal= 0; razal< tradRengen; razal++){  
+
+        let cipher= DB_partidos.size()+1
+
+        let equipoVisitante= Db_equipos[ 
+            Math.floor(Math.random()*Db_equipos.length)
+        ]  
+
+        let FilterQuip= Db_equipos.filter(askeland => askeland !== equipoVisitante) 
+
+        let EquipoLocal= FilterQuip[
+            Math.floor(Math.random()*FilterQuip.length)
+        ] 
+
+        let CantGolLocal= Math.floor(Math.random()*10)
+
+        let CantGolVisitante= Math.floor(Math.random()*10) 
+
+        DB_partidos.set(cipher,{ 
+
+            idLocal:EquipoLocal, 
+            idVisitante:equipoVisitante, 
+            golesLocal:CantGolLocal, 
+            golesVisitante:CantGolVisitante
+        })
+    }
+
+} 
+
+export function listarPartidos(){ 
+    
+    let conversos= Array.from(([Vasto, lorde]) => ({ 
+
+        NumeroPartido:Vasto, 
+        ...lorde
+
+    })) 
+
+    console.table(conversos)
+}
 
