@@ -1,5 +1,3 @@
-// este es el index 
-
 import{
     prompts,
     Db_equipos, 
@@ -13,15 +11,33 @@ import{
 }from"./src/reportes.js" 
 
 import{
-   
+    crearEquipo,
+    crearTabla,
+    buscarEquipo,
+    actualizarPuntos,
+    registrarPartido
 }from"./src/equipos.js"  
 
 import{
    
 }from"./src/partidos.js"
 
-while(true){ 
 
+let tabla= crearTabla(Db_equipos) 
+
+
+let registrados= [] 
+
+
+function mostrarTabla(){ 
+
+    for(const equipo of tabla){ 
+
+        console.log(`${equipo.nombre}: PJ ${equipo.pj} G ${equipo.pg} E ${equipo.pe} P ${equipo.pp} GF ${equipo.gf} GC ${equipo.gc} DG ${equipo.dg} PTS ${equipo.pts}`)
+    }
+}
+
+function mostrarMenu(){ 
 
     console.log(` 
         
@@ -37,19 +53,19 @@ while(true){
         
         -----------( equipos )-----------
         
-        -5
+        -5 crear equipo
 
-        -6 
+        -6 crear tabla
 
-        -7 
+        -7 buscar equipo
 
-        -8 
+        -8 actualizar puntos
 
-        -9
+        -9 registrar partido
     
         -----------( reportes )----------- 
 
-        -10 añadiir reporte
+        -10 
 
         -11
 
@@ -64,18 +80,33 @@ while(true){
         -16 
 
         
-        -0
-     `) 
+        -0 salir
+
+        (escribe m para ver el menu otra vez)
+     `)
+}
+
+mostrarMenu() 
+
+while(true){ 
 
     let opvarr 
     
     while(true){ 
 
-        opvarr= Number(prompts("ingrese numero de opcion deseado")) 
+        let entrada= prompts("\nopcion (m = menu): ").trim().toLowerCase() 
 
-        if(opvarr<0 || opvarr>16 || !Number.isInteger(opvarr)){ 
+        if(entrada=== "m"){ 
 
-            console.log("opcion ingrsada inexistene") 
+            mostrarMenu() 
+            continue
+        } 
+
+        opvarr= Number(entrada) 
+
+        if(entrada=== "" || opvarr<0 || opvarr>16 || !Number.isInteger(opvarr)){ 
+
+            console.log("opcion ingresada inexistente") 
             continue
         } 
 
@@ -84,90 +115,169 @@ while(true){
     }  
 
 
-    if( opvarr= 1){ 
+    if( opvarr=== 1){ 
 
         continue
     } 
 
-    else if(opvarr= 2){ 
+    else if(opvarr=== 2){ 
 
 
         continue
     } 
 
-    else if(opvarr= 3){ 
+    else if(opvarr=== 3){ 
         
         continue
     }
 
-    else if(opvarr= 4){ 
+    else if(opvarr=== 4){ 
         
         continue
     }
 
-    else if(opvarr= 5){ 
+    else if(opvarr=== 5){ 
+
+     
+        let nombre= prompts("ingrese el nombre del equipo: ").trim() 
+
+        if(nombre=== ""){ 
+
+            console.log("el nombre no puede estar vacio") 
+        } 
+
+        else if(buscarEquipo(tabla, nombre) !== null){ 
+
+            console.log("ese equipo ya existe") 
+        } 
+
+        else{ 
+
+            let nuevo= crearEquipo(nombre) 
+
+            tabla.push(nuevo) 
+            Db_equipos.push(nombre) 
+
+            console.log("equipo creado:") 
+            console.log(nuevo) 
+        }
         
         continue
     }
     
-    else if(opvarr= 6){ 
+    else if(opvarr=== 6){ 
+
+        tabla= crearTabla(Db_equipos) 
+        registrados= [] 
+
+        console.log("tabla creada") 
+        mostrarTabla() 
         
         continue
     }
 
-    else if(opvarr= 7){ 
+    else if(opvarr=== 7){ 
+
+        let nombre= prompts("ingrese el nombre del equipo a buscar") 
+        let equipo= buscarEquipo(tabla, nombre) 
+
+        if(equipo === null){ 
+
+            console.log("el equipo no existe") 
+        } 
+
+        else{ 
+
+            console.log(equipo) 
+        }
         
         continue
     }
 
-    else if(opvarr= 8){ 
+    else if(opvarr=== 8){ 
+
+        let nombre= prompts("ingrese el nombre del equipo") 
+        let equipo= buscarEquipo(tabla, nombre) 
+
+        if(equipo === null){ 
+
+            console.log("el equipo no existe") 
+        } 
+
+        else{ 
+
+            actualizarPuntos(equipo) 
+            console.log(equipo) 
+        }
         
         continue
     }
     
-    else if(opvarr= 9){ 
+    else if(opvarr=== 9){ 
+
+        let id= Number(prompts("ingrese el id del partido (1 al 9)")) 
+        let partido= DB_partidos.get(id) 
+
+        if(partido === undefined){ 
+
+            console.log("el partido no existe") 
+        } 
+
+        else if(registrados.includes(id)){ 
+
+            console.log("ese partido ya fue registrado") 
+        } 
+
+        else{ 
+
+            registrarPartido(tabla, partido) 
+            registrados.push(id) 
+
+            console.log("partido registrado") 
+            mostrarTabla() 
+        }
         
         continue
     }
 
-    else if(opvarr= 10){ 
+    else if(opvarr=== 10){ 
         
         continue
     }
 
-    else if(opvarr= 11){ 
+    else if(opvarr=== 11){ 
         
         continue
     }
 
-    else if(opvarr= 12){ 
+    else if(opvarr=== 12){ 
         
         continue
     }
 
-    else if(opvarr= 13){ 
+    else if(opvarr=== 13){ 
         
         continue
     }
 
-    else if(opvarr= 14){ 
+    else if(opvarr=== 14){ 
         
         continue
     }
 
-    else if(opvarr= 15){ 
+    else if(opvarr=== 15){ 
         
         continue
     }
 
-    else if(opvarr= 16){ 
+    else if(opvarr=== 16){ 
         
         continue
     }
 
-    else if(opvarr= 0){ 
+    else if(opvarr=== 0){ 
         console.log("salio del programa")
-        continue
+        break
     }
     
 
