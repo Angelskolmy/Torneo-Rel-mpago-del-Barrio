@@ -35,6 +35,14 @@ function nombresInvictos(tabla) {
     return tabla
         .filter(equipo => equipo.pp === 0)
         .map(equipo => equipo.nombre);
+} 
+
+export function mostrarTabla() {
+
+    for (const equipo of tabla) {
+
+        console.log(`${equipo.nombre}: PJ ${equipo.pj} G ${equipo.pg} E ${equipo.pe} P ${equipo.pp} GF ${equipo.gf} GC ${equipo.gc} DG ${equipo.dg} PTS ${equipo.pts}`)
+    }
 }
 
 

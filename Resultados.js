@@ -10,7 +10,8 @@ import {
     ordenarTabla,
     formatearFila,
     formatearTabla,
-    nombresInvictos
+    nombresInvictos, 
+    mostrarTabla
 } from "./src/reportes.js"
 
 import {
@@ -25,71 +26,12 @@ import {
 
 } from "./src/partidos.js"
 
-
+// operadores universales
 let tabla = crearTabla(Db_equipos)
-
-
 let registrados = []
 
 
-function mostrarTabla() {
 
-    for (const equipo of tabla) {
-
-        console.log(`${equipo.nombre}: PJ ${equipo.pj} G ${equipo.pg} E ${equipo.pe} P ${equipo.pp} GF ${equipo.gf} GC ${equipo.gc} DG ${equipo.dg} PTS ${equipo.pts}`)
-    }
-}
-
-function mostrarMenu() {
-
-    console.log(` 
-        
-        -----------(partidos)-----------  
-
-        -1
-
-        -2 function3
-
-        -3
-
-        -4
-        
-        -----------( equipos )-----------
-        
-        -5 crear equipo
-
-        -6 crear tabla
-
-        -7 buscar equipo
-
-        -8 actualizar puntos
-
-        -9 registrar partido
-    
-        -----------( reportes )----------- 
-
-        -10 Ordenar Tabla
-
-        -11 Formatear Fila
-
-        -12 Formatear Tabla
-
-        -13 Nombres Invictos
-
-        -14
-
-        -15 
-
-        -16 
-
-        
-        -0 salir
-
-        (escribe m para ver el menu otra vez)
-     `)
-}
-
-mostrarMenu()
 
 while (true) { 
 
@@ -99,7 +41,7 @@ while (true) {
 
         -1
 
-        -2 function3
+        -2 
 
         -3
 
@@ -139,30 +81,20 @@ while (true) {
         (escribe m para ver el menu otra vez)
     `)
 
-
     let opvarr
+    while(true){ 
 
-    while (true) {
+        opvarr= Number(prompts("ingrese numero de opcion deseado")) 
 
-        let entrada = prompts("\nopcion (m = menu): ").trim().toLowerCase()
+        if(opvarr<0 || opvarr>16 || !Number.isInteger(opvarr)){ 
 
-        if (entrada === "m") {
-
-            mostrarMenu()
+            console.log("opcion ingresada inexistene") 
             continue
-        }
-
-        opvarr = Number(entrada)
-
-        if (entrada === "" || opvarr < 0 || opvarr > 16 || !Number.isInteger(opvarr)) {
-
-            console.log("opcion ingresada inexistente")
-            continue
-        }
+        } 
 
         break
 
-    }
+    }  
 
 
     if (opvarr === 1) {
@@ -212,7 +144,9 @@ while (true) {
             console.log(nuevo) 
 
 
-            // a crear qeuipo adaptar funcion de añadir jugadores
+            // a crear qeuipo adaptar funcion de añadir jugadores en equipos .js
+
+            
         }
 
         continue
