@@ -82,7 +82,7 @@ export function crearJugadores(NombreQuipo){
 
     for(let rust = 0;  rust<5; rust++){ 
 
-        let indice=  Db_Jugadores.size()+1
+        let indice=  Db_Jugadores.size +1
 
         let newPlayer= nombresJugadores[
             Math.floor( Math.random()*nombresJugadores.length

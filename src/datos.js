@@ -209,7 +209,7 @@ export function GeneradorManualPartidos(){
 
     for(let Focus=0; Focus< CantRegen; Focus++){  
 
-        let identifierPartido= DB_partidos.size() + 1
+        let identifierPartido= DB_partidos.size + 1
 
         let contador1=0 
         for(let Equip of Db_equipos){ 
@@ -285,7 +285,7 @@ export function GeneradorManualPartidos(){
         let GolVisit  
         while(true){ 
 
-            GolVisit= Number(prompts("ingrese numero d egoles del visitante ")) 
+            GolVisit= Number(prompts("ingrese numero de goles del visitante ")) 
 
             if(GolVisit<0 || GolVisit>10 || !Number.isInteger(GolVisit)){ 
 
@@ -366,7 +366,7 @@ export function GenererPartidoSatutomatico(){
 
     for(let razal= 0; razal< tradRengen; razal++){  
 
-        let cipher= DB_partidos.size()+1
+        let cipher= DB_partidos.size +1
 
         let equipoVisitante= Db_equipos[ 
             Math.floor(Math.random()*Db_equipos.length)

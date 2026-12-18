@@ -51,9 +51,9 @@ while (true) {
 
         -2 Listar partidos
 
-        -3
+        -3 crear / reiniciar tabla de equipos
 
-        -4
+        -4 buscar equipo en la tabla
         
         -----------( equipos )-----------
         
@@ -81,20 +81,22 @@ while (true) {
 
         -15 goleador del torneo
 
-        -16 Goleador por equipo
+        -16 Goleador por equipo 
+
+        -17 actualizar puntos y diferencia de gol de un equipo
+
+        -18 registrar partido en la tabla (extensión)
 
         
         -0 salir
-
-        (escribe m para ver el menu otra vez)
     `)
 
     let opvarr
     while(true){ 
 
-        opvarr= Number(prompts("ingrese numero de opcion deseado")) 
+        opvarr= Number(prompts("ingrese numero de opcion deseado ")) 
 
-        if(opvarr<0 || opvarr>16 || !Number.isInteger(opvarr)){ 
+        if(opvarr<0 || opvarr>18 || !Number.isInteger(opvarr)){ 
 
             console.log("opcion ingresada inexistene") 
             continue
@@ -144,11 +146,25 @@ while (true) {
 
     else if (opvarr === 3) {
 
+        tabla = crearTabla(Db_equipos)
+        registrados = []
+        console.log("tabla creada con", tabla.length, "equipos")
+        console.log(tabla)
         continue
+
     }
 
     else if (opvarr === 4) {
 
+        let nombre = prompts("ingrese el nombre del equipo a buscar: ").trim()
+        let equipo = buscarEquipo(tabla, nombre)
+    
+        if (equipo === null) {
+            console.log("el equipo no existe")
+        } else {
+            console.log(equipo)
+        }
+        
         continue
     }
 
@@ -332,6 +348,42 @@ while (true) {
 
     else if (opvarr === 16) {
         goleadoresDeEquipo()
+        continue
+    } 
+
+    else if (opvarr === 17) {
+        let nombre = prompts("ingrese el nombre del equipo para actualizar puntos: ").trim()
+        let equipo = buscarEquipo(tabla, nombre)
+    
+        if (equipo === null) {
+            console.log("el equipo no existe")
+        } else {
+            actualizarPuntos(equipo)
+            console.log("puntos actualizados:", equipo)
+        }
+        continue
+    } 
+
+    else if (opvarr === 18) {
+        let id = Number(prompts("ingrese el id del partido (1 al 9): "))
+        let partido = DB_partidos.get(id)
+    
+        if (partido === undefined) {
+            console.log("el partido no existe")
+        } else if (registrados.includes(id)) {
+            console.log("ese partido ya fue registrado")
+        } else {
+            const local = buscarEquipo(tabla, partido.idLocal)
+            const visitante = buscarEquipo(tabla, partido.idVisitante)
+    
+            if (!local || !visitante) {
+                console.log("no se encontraron ambos equipos en la tabla")
+            } else {
+                registrarPartido(tabla, partido)
+                registrados.push(id)
+                console.log("partido registrado:", { local, visitante })
+            }
+        }
         continue
     }
 
