@@ -79,7 +79,7 @@ while(true){
 
         if(opvarr<0 || opvarr>16 || !Number.isInteger(opvarr)){ 
 
-            console.log("opcion ingrsada inexistene") 
+            console.log("opcion ingresada inexistene") 
             continue
         } 
 
