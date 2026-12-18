@@ -1,3 +1,19 @@
+import{
+    prompts,
+    Db_equipos, 
+    DB_partidos, 
+    Db_Jugadores
+}from"./datos.js" 
+
+import {
+    crearEquipo,
+    crearTabla,
+    buscarEquipo,
+    actualizarPuntos,
+    registrarPartido
+} from "./equipos.js"
+
+
 function ordenarTabla(tabla) {
     return [...tabla].sort((a, b) => {
 

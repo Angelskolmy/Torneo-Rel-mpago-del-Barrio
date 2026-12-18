@@ -3,7 +3,15 @@ import{
     Db_equipos, 
     DB_partidos, 
     Db_Jugadores
-}from"./datos.js"
+}from"./datos.js" 
+
+import {
+    ordenarTabla,
+    formatearFila,
+    formatearTabla,
+    nombresInvictos, 
+    mostrarTabla
+} from "./reportes.js"
 
 
 function crearEquipo(nombre) {

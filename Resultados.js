@@ -173,7 +173,7 @@ while (true) {
             console.log(nuevo) 
 
 
-            // a crear qeuipo adaptar funcion de añadir jugadores en equipos .js
+            // crear jugadores para equipo nuevo
 
             
         }
