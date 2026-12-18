@@ -1,43 +1,46 @@
-import{
+import {
     prompts,
-    Db_equipos, 
-    DB_partidos, 
+    Db_equipos,
+    DB_partidos,
     Db_Jugadores
-}from"./src/datos.js"  
+} from "./src/datos.js"
 
 
-import{
-   
-}from"./src/reportes.js" 
+import {
+    ordenarTabla,
+    formatearFila,
+    formatearTabla,
+    nombresInvictos
+} from "./src/reportes.js"
 
-import{
+import {
     crearEquipo,
     crearTabla,
     buscarEquipo,
     actualizarPuntos,
     registrarPartido
-}from"./src/equipos.js"  
+} from "./src/equipos.js"
 
-import{
-   
-}from"./src/partidos.js"
+import {
 
-
-let tabla= crearTabla(Db_equipos) 
+} from "./src/partidos.js"
 
 
-let registrados= [] 
+let tabla = crearTabla(Db_equipos)
 
 
-function mostrarTabla(){ 
+let registrados = []
 
-    for(const equipo of tabla){ 
+
+function mostrarTabla() {
+
+    for (const equipo of tabla) {
 
         console.log(`${equipo.nombre}: PJ ${equipo.pj} G ${equipo.pg} E ${equipo.pe} P ${equipo.pp} GF ${equipo.gf} GC ${equipo.gc} DG ${equipo.dg} PTS ${equipo.pts}`)
     }
 }
 
-function mostrarMenu(){ 
+function mostrarMenu() {
 
     console.log(` 
         
@@ -65,13 +68,13 @@ function mostrarMenu(){
     
         -----------( reportes )----------- 
 
-        -10 
+        -10 Ordenar Tabla
 
-        -11
+        -11 Formatear Fila
 
-        -12 
+        -12 Formatear Tabla
 
-        -13 
+        -13 Nombres Invictos
 
         -14
 
@@ -86,200 +89,240 @@ function mostrarMenu(){
      `)
 }
 
-mostrarMenu() 
+mostrarMenu()
 
-while(true){ 
+while (true) {
 
-    let opvarr 
-    
-    while(true){ 
+    let opvarr
 
-        let entrada= prompts("\nopcion (m = menu): ").trim().toLowerCase() 
+    while (true) {
 
-        if(entrada=== "m"){ 
+        let entrada = prompts("\nopcion (m = menu): ").trim().toLowerCase()
 
-            mostrarMenu() 
+        if (entrada === "m") {
+
+            mostrarMenu()
             continue
-        } 
+        }
 
-        opvarr= Number(entrada) 
+        opvarr = Number(entrada)
 
-        if(entrada=== "" || opvarr<0 || opvarr>16 || !Number.isInteger(opvarr)){ 
+        if (entrada === "" || opvarr < 0 || opvarr > 16 || !Number.isInteger(opvarr)) {
 
-            console.log("opcion ingresada inexistente") 
+            console.log("opcion ingresada inexistente")
             continue
-        } 
+        }
 
         break
 
-    }  
+    }
 
 
-    if( opvarr=== 1){ 
+    if (opvarr === 1) {
 
-        continue
-    } 
-
-    else if(opvarr=== 2){ 
-
-
-        continue
-    } 
-
-    else if(opvarr=== 3){ 
-        
         continue
     }
 
-    else if(opvarr=== 4){ 
-        
+    else if (opvarr === 2) {
+
+
         continue
     }
 
-    else if(opvarr=== 5){ 
+    else if (opvarr === 3) {
 
-     
-        let nombre= prompts("ingrese el nombre del equipo: ").trim() 
+        continue
+    }
 
-        if(nombre=== ""){ 
+    else if (opvarr === 4) {
 
-            console.log("el nombre no puede estar vacio") 
-        } 
+        continue
+    }
 
-        else if(buscarEquipo(tabla, nombre) !== null){ 
+    else if (opvarr === 5) {
 
-            console.log("ese equipo ya existe") 
-        } 
 
-        else{ 
+        let nombre = prompts("ingrese el nombre del equipo: ").trim()
 
-            let nuevo= crearEquipo(nombre) 
+        if (nombre === "") {
 
-            tabla.push(nuevo) 
-            Db_equipos.push(nombre) 
-
-            console.log("equipo creado:") 
-            console.log(nuevo) 
+            console.log("el nombre no puede estar vacio")
         }
-        
-        continue
-    }
-    
-    else if(opvarr=== 6){ 
 
-        tabla= crearTabla(Db_equipos) 
-        registrados= [] 
+        else if (buscarEquipo(tabla, nombre) !== null) {
 
-        console.log("tabla creada") 
-        mostrarTabla() 
-        
-        continue
-    }
-
-    else if(opvarr=== 7){ 
-
-        let nombre= prompts("ingrese el nombre del equipo a buscar") 
-        let equipo= buscarEquipo(tabla, nombre) 
-
-        if(equipo === null){ 
-
-            console.log("el equipo no existe") 
-        } 
-
-        else{ 
-
-            console.log(equipo) 
+            console.log("ese equipo ya existe")
         }
-        
-        continue
-    }
 
-    else if(opvarr=== 8){ 
+        else {
 
-        let nombre= prompts("ingrese el nombre del equipo") 
-        let equipo= buscarEquipo(tabla, nombre) 
+            let nuevo = crearEquipo(nombre)
 
-        if(equipo === null){ 
+            tabla.push(nuevo)
+            Db_equipos.push(nombre)
 
-            console.log("el equipo no existe") 
-        } 
-
-        else{ 
-
-            actualizarPuntos(equipo) 
-            console.log(equipo) 
+            console.log("equipo creado:")
+            console.log(nuevo)
         }
-        
+
         continue
     }
-    
-    else if(opvarr=== 9){ 
 
-        let id= Number(prompts("ingrese el id del partido (1 al 9)")) 
-        let partido= DB_partidos.get(id) 
+    else if (opvarr === 6) {
 
-        if(partido === undefined){ 
+        tabla = crearTabla(Db_equipos)
+        registrados = []
 
-            console.log("el partido no existe") 
-        } 
+        console.log("tabla creada")
+        mostrarTabla()
 
-        else if(registrados.includes(id)){ 
+        continue
+    }
 
-            console.log("ese partido ya fue registrado") 
-        } 
+    else if (opvarr === 7) {
 
-        else{ 
+        let nombre = prompts("ingrese el nombre del equipo a buscar")
+        let equipo = buscarEquipo(tabla, nombre)
 
-            registrarPartido(tabla, partido) 
-            registrados.push(id) 
+        if (equipo === null) {
 
-            console.log("partido registrado") 
-            mostrarTabla() 
+            console.log("el equipo no existe")
         }
-        
+
+        else {
+
+            console.log(equipo)
+        }
+
         continue
     }
 
-    else if(opvarr=== 10){ 
-        
+    else if (opvarr === 8) {
+
+        let nombre = prompts("ingrese el nombre del equipo")
+        let equipo = buscarEquipo(tabla, nombre)
+
+        if (equipo === null) {
+
+            console.log("el equipo no existe")
+        }
+
+        else {
+
+            actualizarPuntos(equipo)
+            console.log(equipo)
+        }
+
         continue
     }
 
-    else if(opvarr=== 11){ 
-        
+    else if (opvarr === 9) {
+
+        let id = Number(prompts("ingrese el id del partido (1 al 9)"))
+        let partido = DB_partidos.get(id)
+
+        if (partido === undefined) {
+
+            console.log("el partido no existe")
+        }
+
+        else if (registrados.includes(id)) {
+
+            console.log("ese partido ya fue registrado")
+        }
+
+        else {
+
+            registrarPartido(tabla, partido)
+            registrados.push(id)
+
+            console.log("partido registrado")
+            mostrarTabla()
+        }
+
         continue
     }
 
-    else if(opvarr=== 12){ 
-        
+    else if (opvarr === 10) {
+
+        console.log("\n--- TABLA ORDENADA ---");
+
+        let tablaOrdenada = ordenarTabla(tabla);
+
+        for (const equipo of tablaOrdenada) {
+            console.log(equipo.nombre, equipo.pts);
+        }
+
+        continue;
+    }
+
+    else if (opvarr === 11) {
+
+        console.log("\n--- FORMATO DE UNA FILA ---");
+
+        let tablaOrdenada = ordenarTabla(tabla);
+
+        if (tablaOrdenada.length === 0) {
+            console.log("No hay equipos registrados.");
+        } else {
+            let fila = formatearFila(tablaOrdenada[0], 1);
+            console.log(fila);
+        }
+
+        continue;
+    }
+
+    else if (opvarr === 12) {
+
+        console.log("\n--- TABLA FORMATEADA ---");
+
+        let tablaOrdenada = ordenarTabla(tabla);
+        let filas = formatearTabla(tablaOrdenada);
+
+        for (const fila of filas) {
+            console.log(fila);
+        }
+
+        continue;
+    }
+
+    else if (opvarr === 13) {
+
+        console.log("\n--- EQUIPOS INVICTOS ---");
+
+        let invictos = nombresInvictos(tabla);
+
+        if (invictos.length === 0) {
+            console.log("No hay equipos invictos.");
+        } else {
+            invictos.forEach(nombre => {
+                console.log(nombre);
+            });
+        }
+
+        continue;
+    }
+
+    else if (opvarr === 14) {
+
         continue
     }
 
-    else if(opvarr=== 13){ 
-        
+    else if (opvarr === 15) {
+
         continue
     }
 
-    else if(opvarr=== 14){ 
-        
+    else if (opvarr === 16) {
+
         continue
     }
 
-    else if(opvarr=== 15){ 
-        
-        continue
-    }
-
-    else if(opvarr=== 16){ 
-        
-        continue
-    }
-
-    else if(opvarr=== 0){ 
+    else if (opvarr === 0) {
         console.log("salio del programa")
         break
     }
-    
+
 
 
 }

@@ -1,10 +1,3 @@
-import {
-    prompts,
-    Db_equipos,
-    DB_partidos,
-    Db_Jugadores
-} from "./src/datos.js"
-
 function ordenarTabla(tabla) {
     return [...tabla].sort((a, b) => {
 
@@ -43,6 +36,7 @@ function nombresInvictos(tabla) {
         .filter(equipo => equipo.pp === 0)
         .map(equipo => equipo.nombre);
 }
+
 
 export {
     ordenarTabla,
