@@ -27,11 +27,15 @@ import {
     buscarEquipo,
     actualizarPuntos,
     registrarPartido,
-    crearJugadores
-} from "./src/equipos.js"
+    crearJugadores, 
+    barraDeGoles
+} from "./src/equipos.js "
 
 import {
-
+    validarGoles, 
+    tipoResultado, 
+    describirPartido, 
+    validarPartido, 
 } from "./src/partidos.js"
 
 // operadores universales

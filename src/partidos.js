@@ -1,4 +1,4 @@
-import{
+export import{
     prompts,
     Db_equipos, 
     DB_partidos, 
