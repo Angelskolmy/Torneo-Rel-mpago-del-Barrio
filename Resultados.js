@@ -91,7 +91,54 @@ function mostrarMenu() {
 
 mostrarMenu()
 
-while (true) {
+while (true) { 
+
+    console.log(` 
+        
+        -----------(partidos)-----------  
+
+        -1
+
+        -2 function3
+
+        -3
+
+        -4
+        
+        -----------( equipos )-----------
+        
+        -5 crear equipo
+
+        -6 crear tabla
+
+        -7 buscar equipo
+
+        -8 actualizar puntos
+
+        -9 registrar partido
+    
+        -----------( reportes )----------- 
+
+        -10 Ordenar Tabla
+
+        -11 Formatear Fila
+
+        -12 Formatear Tabla
+
+        -13 Nombres Invictos
+
+        -14
+
+        -15 
+
+        -16 
+
+        
+        -0 salir
+
+        (escribe m para ver el menu otra vez)
+    `)
+
 
     let opvarr
 
@@ -162,7 +209,10 @@ while (true) {
             Db_equipos.push(nombre)
 
             console.log("equipo creado:")
-            console.log(nuevo)
+            console.log(nuevo) 
+
+
+            // a crear qeuipo adaptar funcion de añadir jugadores
         }
 
         continue
