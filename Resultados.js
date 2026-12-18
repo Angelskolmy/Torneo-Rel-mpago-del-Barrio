@@ -78,8 +78,17 @@ while (true) {
 
         -16 
 
+         -----------(partidos Extension)-----------  
+
+         -17
+
+         -18
+
         
         -0 salir
+
+    
+        
 
         (escribe m para ver el menu otra vez)
     `)
