@@ -1,6 +1,11 @@
 import PromptSync from "prompt-sync"; 
 
-export const prompts= PromptSync() 
+export const prompts= PromptSync()  
+
+export const RendJugadores=[ 
+    "Goleador", 
+    "Promedio"
+]
 
 export let Db_equipos=[
     "Los Halcones",
@@ -122,7 +127,70 @@ export let Db_Jugadores= new Map([
 
     [20, { Nombre: "Paula Fernández", Equipo: "Furia Roja", Goles: 2, Destacado: "Promedio" }],
 
-]); 
+]);  
+
+export  const nombresJugadores = [
+  "Joaquín Ortiz", "Cristóbal Rodríguez", "David Saldarriaga", "Carlos Herrera", "Stiven Martínez",
+  "Pablo Ospina", "Daniel Ramírez", "Johan Cuesta", "Felipe Ocampo", "Camilo Rentería",
+  "Andrés Castro", "Wilmer Martínez", "Jefferson Córdoba", "Juan Salazar", "Nicolás Moreno",
+  "Hugo Cuesta", "Emmanuel Posada", "Miguel Sánchez", "Yeferson Cano", "Julián Betancur",
+  "Víctor Torres", "Breiner López", "Deivid Martínez", "Éder Henao", "Martín Saldarriaga",
+  "Dylan Suárez", "Rodrigo Echeverri", "Adrián Pérez", "Mauricio Cano", "Mauricio Hernández",
+  "Jefferson Pérez", "Germán Tobón", "Lucas Bedoya", "Gustavo García", "Miguel Franco",
+  "Duván Zapata", "Lucas Ortiz", "Ángel Cuesta", "Nicolás García", "Yeferson Suárez",
+  "Lucas Cortés", "Nelson Tobón", "Stiven Echeverri", "Felipe Ramírez", "Héctor Patiño",
+  "Felipe Martínez", "Leonardo Bedoya", "Gustavo Mena", "Gabriel Mosquera", "Rodrigo Medina",
+  "Diego Vargas", "Martín Martínez", "Yeison Osorio", "Simón Londoño", "Cristóbal Córdoba",
+  "Martín Hernández", "Diego Bedoya", "Anderson Duque", "Tomás Valoyes", "Breiner Duque",
+  "Duván Medina", "Edwin Mejía", "Jorge Hernández", "Sergio Ortiz", "Ricardo Mejía",
+  "Mateo Marulanda", "Faber Cano", "Iván Osorio", "Santiago Jiménez", "Duván Saldarriaga",
+  "Víctor Suárez", "Simón Franco", "Éder Rodríguez", "Ramiro Córdoba", "Cristóbal Murillo",
+  "Cristóbal Díaz", "Emilio Murillo", "Andrés Betancur", "Felipe Henao", "Harold Cárdenas",
+  "Esteban Muñoz", "Nelson Rodríguez", "Julián Restrepo", "Deivid Ortiz", "Orlando Torres",
+  "Adrián Ruiz", "David Henao", "Yamid Palacios", "Jorge Cardona", "Gabriel Herrera",
+  "Marcos Castro", "Esteban Marulanda", "Rodrigo Marín", "Emilio Sánchez", "Alejandro Jiménez",
+  "Julián Muñoz", "Iván Marín", "Luis Builes", "Sebastián Henao", "Germán Herrera",
+  "Samuel Escobar", "Rafael Ramírez", "Iván Builes", "Adrián Zapata", "Isaac Salazar",
+  "Orlando Posada", "Pablo Ríos", "Jáder Salazar", "Yamid Betancur", "Fabián Murillo",
+  "Ricardo Giraldo", "Fernando Tobón", "Isaac Ruiz", "Samuel Duque", "Marcos Quintero",
+  "Brayan Cortés", "Alexis Cortés", "Adrián Hernández", "Wilmer Díaz", "Ricardo Patiño",
+  "Cristian Muñoz", "Jhon Marín", "Éder Restrepo", "Emilio Cortés", "Alejandro Castro",
+  "Jair Giraldo", "Emilio Montoya", "Johan Ríos", "Camilo Córdoba", "Rodrigo Murillo",
+  "Alejandro Cárdenas", "Diego Rojas", "Samuel Ortiz", "Faber Uribe", "Emmanuel Patiño",
+  "Gabriel Ortiz", "Breiner Rojas", "Sebastián Gil", "Julián Escobar", "Brayan Ospina",
+  "Samuel Cardona", "Yeison Parra", "Pablo Ocampo", "Faber Álvarez", "Iván Posada",
+  "Duván Rojas", "Andrés Medina", "Ramiro Builes", "Duván Naranjo", "Simón Saldarriaga",
+  "Jorge Escobar", "Mario Mosquera", "Harold Cano", "Leider Restrepo", "Jorge Montoya",
+  "Éder Castro", "Yeferson Martínez", "Joaquín Builes", "Germán Marín", "Julián Martínez",
+  "Mauricio Betancur", "Álvaro Gómez", "Carlos Naranjo", "Alexis Ruiz", "Felipe Lozano",
+  "Joaquín Naranjo", "Leider Franco", "Cristian Duque", "Alexis Franco", "Orlando Marín",
+  "Pablo Londoño", "Fernando Quintero", "Yeferson Giraldo", "Alexis Moreno", "Duván Castro",
+  "Cristóbal Lozano", "Maximiliano García", "Fabián Rentería", "David Ospina", "Rafael Castro",
+  "Jorge Herrera", "Emmanuel Cardona", "Tomás Uribe", "Wilmer Torres", "Cristóbal Marulanda",
+  "Luis Salazar", "Luis Valoyes", "Mario Murillo", "Lucas Cuesta", "Cristian Medina",
+  "Maximiliano Ramírez", "Adrián Mosquera", "Lucas Echeverri", "Harold Mosquera", "Jair Ríos",
+  "Fernando Parra", "Mario López", "Esteban Mejía", "Julián Hernández", "Iván Valencia",
+  "Nicolás Cano", "Héctor Rojas", "Dylan Quintero", "Anderson Ortiz", "Orlando Franco",
+  "Jefferson Tobón", "Joaquín Ramírez", "Álvaro Martínez", "Kevin Rentería", "David Valencia",
+  "Sebastián Ramírez", "Iván Hernández", "Leider Salazar", "Felipe Quintero", "Miguel Echeverri",
+  "Mateo Muñoz", "Breiner Cuesta", "Nicolás Escobar", "Fabián Vargas", "Luis Quintero",
+  "Juan Cano", "Cristian Sánchez", "Cleiner Sánchez", "Germán Henao", "Hugo Bedoya",
+  "Pablo Montoya", "Héctor Cortés", "Sebastián Cardona", "Daniel Gil", "Sebastián Naranjo",
+  "Breiner Betancur", "Mario Patiño", "Mauricio Bedoya", "Julián Valoyes", "Martín Posada",
+  "Cristóbal Naranjo", "Leonardo Ospina", "Ricardo Muñoz", "Cristian Moreno", "Anderson Cortés",
+  "Juan Rojas", "Mateo García", "Cleiner Cardona", "Johan Cárdenas", "Andrés Hernández",
+  "Edwin Naranjo", "Gustavo Londoño", "Hugo Gómez", "Ramiro Cano", "Luis Valencia",
+  "Alexis Restrepo", "Iván Herrera", "Bruno Álvarez", "Mauricio Arango", "Isaac Cano",
+  "Santiago Ríos", "Edwin Hernández", "Marcos Duque", "Pablo Giraldo", "Mauricio Naranjo",
+  "Santiago Ramírez", "Iván Ramírez", "Emmanuel Murillo", "Faber Gómez", "Cristóbal Mosquera",
+  "Rafael Pérez", "Cleiner Mejía", "Alejandro Escobar", "Jorge Mena", "Joaquín Tobón",
+  "Jorge Osorio", "Éder Jiménez", "Nicolás Franco", "Cleiner Rentería", "Pablo Moreno",
+  "Germán Naranjo", "Deivid Mosquera", "Stiven Mejía", "Alejandro Ruiz", "Jáder Herrera",
+  "Julián Palacios", "Alexis Rodríguez", "Cleiner Mosquera", "Cleiner Saldarriaga", "Mauricio Marulanda",
+  "Iván Restrepo", "Ramiro López", "Pablo Saldarriaga", "Camilo Escobar", "Felipe Patiño",
+  "Óscar García", "Iván Ocampo", "Jhon Mejía", "Ramiro Tobón", "Edwin García",
+  "Emilio Osorio", "Nicolás Giraldo", "David Jiménez", "Bruno Cardona", "Rafael Moreno",
+];
 
 export function GeneradorManualPartidos(){   
 
@@ -327,7 +395,7 @@ export function GenererPartidoSatutomatico(){
 
 export function listarPartidos(){ 
     
-    let conversos= Array.from(([Vasto, lorde]) => ({ 
+    let conversos= Array.from(DB_partidos,([Vasto, lorde]) => ({ 
 
         NumeroPartido:Vasto, 
         ...lorde

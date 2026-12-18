@@ -14,7 +14,11 @@ import {
     formatearFila,
     formatearTabla,
     nombresInvictos, 
-    mostrarTabla
+    mostrarTabla, 
+    totalGolesTabla, 
+    goleadorDelTorneo, 
+    goleadoresDeEquipo
+
 } from "./src/reportes.js"
 
 import {
@@ -22,7 +26,8 @@ import {
     crearTabla,
     buscarEquipo,
     actualizarPuntos,
-    registrarPartido
+    registrarPartido,
+    crearJugadores
 } from "./src/equipos.js"
 
 import {
@@ -30,7 +35,7 @@ import {
 } from "./src/partidos.js"
 
 // operadores universales
-let tabla = crearTabla(Db_equipos)
+export let tabla = crearTabla(Db_equipos)
 let registrados = []
 
 
@@ -72,11 +77,11 @@ while (true) {
 
         -13 Nombres Invictos
 
-        -14
+        -14 goles totales del partido
 
-        -15 
+        -15 goleador del torneo
 
-        -16 
+        -16 Goleador por equipo
 
         
         -0 salir
@@ -172,10 +177,9 @@ while (true) {
             console.log("equipo creado:")
             console.log(nuevo) 
 
-
-            // crear jugadores para equipo nuevo
-
+            crearJugadores(nombre)
             
+
         }
 
         continue
@@ -317,17 +321,17 @@ while (true) {
     }
 
     else if (opvarr === 14) {
-
+        totalGolesTabla()
         continue
     }
 
     else if (opvarr === 15) {
-
+        goleadorDelTorneo()
         continue
     }
 
     else if (opvarr === 16) {
-
+        goleadoresDeEquipo()
         continue
     }
 
