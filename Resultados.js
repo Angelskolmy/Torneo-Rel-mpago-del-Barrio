@@ -4,7 +4,11 @@ import{
     prompts,
     Db_equipos, 
     DB_partidos, 
-    Db_Jugadores
+    Db_Jugadores, 
+    GeneradorManualPartidos,  
+    GenererPartidoSatutomatico, 
+    listarPartidos
+
 }from"./src/datos.js"  
 
 
@@ -27,9 +31,9 @@ while(true){
         
         -----------(partidos)-----------  
 
-        -1
+        -1 generar partidos
 
-        -2 function3
+        -2 Listar partidos
 
         -3
 
@@ -49,7 +53,7 @@ while(true){
     
         -----------( reportes )----------- 
 
-        -10 añadiir reporte
+        -10 
 
         -11
 
@@ -84,14 +88,41 @@ while(true){
     }  
 
 
-    if( opvarr= 1){ 
+    if( opvarr= 1){    
+
+        console.log(` 
+            
+            -1 manual 
+            
+            -2 automatico
+            
+        `)
+
+        let opGeneradorRest 
+        while(true){ 
+
+            opGeneradorRest= Number(prompts("ingrese opcion de generador ")) 
+
+            if(opGeneradorRest<=0 || opGeneradorRest>2 || !Number.isInteger(opGeneradorRest)){ 
+                console.log("numero de opcion invalido") 
+                continue
+            } 
+
+            break
+        } 
+        
+        if(opGeneradorRest == 1){ 
+            GeneradorManualPartidos()
+        } 
+        else if(opGeneradorRest == 2){ 
+            GenererPartidoSatutomatico()
+        }
 
         continue
     } 
 
     else if(opvarr= 2){ 
-
-
+        listarPartidos()
         continue
     } 
 
@@ -172,4 +203,6 @@ while(true){
     
 
 
-}
+} 
+
+
