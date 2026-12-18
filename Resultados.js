@@ -5,18 +5,31 @@ import{
     Db_equipos, 
     DB_partidos, 
     Db_Jugadores
-}from"./src/datos.js" 
+}from"./src/datos.js"  
+
+
+import{
+   
+}from"./src/reportes.js" 
+
+import{
+   
+}from"./src/equipos.js"  
+
+import{
+   
+}from"./src/partidos.js"
 
 while(true){ 
 
 
     console.log(` 
         
-        -----------(Resultados)-----------  
+        -----------(partidos)-----------  
 
         -1
 
-        -2
+        -2 function3
 
         -3
 
@@ -36,7 +49,7 @@ while(true){
     
         -----------( reportes )----------- 
 
-        -10 
+        -10 añadiir reporte
 
         -11
 
@@ -77,7 +90,8 @@ while(true){
     } 
 
     else if(opvarr= 2){ 
-        
+
+
         continue
     } 
 
