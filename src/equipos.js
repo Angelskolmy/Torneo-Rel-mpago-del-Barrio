@@ -2,7 +2,9 @@ import{
     prompts,
     Db_equipos, 
     DB_partidos, 
-    Db_Jugadores
+    Db_Jugadores, 
+    nombresJugadores, 
+    RendJugadores
 }from"./datos.js" 
 
 import {
@@ -74,6 +76,39 @@ function registrarPartido(tabla, partido) {
 
     actualizarPuntos(local)
     actualizarPuntos(visitante)
+} 
+
+export function crearJugadores(NombreQuipo){ 
+
+    for(let rust = 0;  rust<5; rust++){ 
+
+        let indice=  Db_Jugadores.size +1
+
+        let newPlayer= nombresJugadores[
+            Math.floor( Math.random()*nombresJugadores.length
+        )]
+
+        let fichaje= Db_equipos[ 
+            Math.floor( Math.random() * Db_equipos.length)
+        ] 
+
+        let Rendieminto= Math.floor(Math.random()*10) 
+
+        let honores= RendJugadores[ 
+            Math.floor(Math.random()* RendJugadores.length)
+        ] 
+
+        Db_Jugadores.set(indice,{
+
+            Nombre:newPlayer, 
+            Equipo:fichaje,
+            Goles:Rendieminto,
+            Destacado:honores
+
+        })  
+
+    }
+
 }
 
 export { crearEquipo, crearTabla, buscarEquipo, actualizarPuntos, registrarPartido }
